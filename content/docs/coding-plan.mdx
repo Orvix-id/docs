@@ -47,20 +47,27 @@ Put the line in your shell profile (`~/.zshrc`, `~/.bashrc`) or secret manager s
 it. Each plugin's README has the details: [OpenCode](https://github.com/Orvix-id/opencode-plugin),
 [Pi](https://github.com/Orvix-id/pi-plugin), [Oh My Pi](https://github.com/Orvix-id/omp-plugin).
 
-### OpenCode: pick the Orvix Coding provider
+### Pick the Orvix Coding provider
 
-The OpenCode plugin registers two providers, because the same key can also use the general API:
+Every plugin (OpenCode, Pi, Oh My Pi) registers two providers, because the same key can also use the
+general API:
 
 - **Orvix Coding** (`orvix-coding/*`, names end in `(Orvix Coding)`): pays with your Coding Plan.
 - **Orvix** (`orvix/*`, names end in `(Orvix)`): pays with Orvix Credits.
 
-With a Coding Plan, choose models from **Orvix Coding**:
+With a Coding Plan or AI Plan, choose models from **Orvix Coding**. The same model under **Orvix**
+bills Orvix Credits, and with an empty balance fails with `insufficient Orvix Credits`.
 
 ```bash
 opencode -m orvix-coding/deepseek-v4.1-flash
+pi --model orvix-coding/deepseek-v4.1-flash
+omp --model orvix-coding/deepseek-v4.1-flash
 ```
 
-If you previously copied a `provider.orvix` or `providers.orvix` block into `opencode.json` from an
+The Orvix provider reads `ORVIX_API_KEY` (scope `ai:invoke`). Orvix Coding reads
+`ORVIX_CODING_API_KEY` and falls back to `ORVIX_API_KEY` when only that one is set.
+
+In OpenCode, if you previously copied a `provider.orvix` or `providers.orvix` block into `opencode.json` from an
 older guide, delete it. The plugin registers the providers itself, and a hand-written block
 overrides it.
 

@@ -47,20 +47,28 @@ Taruh baris ini di shell profile (`~/.zshrc`, `~/.bashrc`) atau secret manager s
 ikut punya key-nya. Detailnya ada di README masing-masing plugin: [OpenCode](https://github.com/Orvix-id/opencode-plugin),
 [Pi](https://github.com/Orvix-id/pi-plugin), [Oh My Pi](https://github.com/Orvix-id/omp-plugin).
 
-### OpenCode: pilih provider Orvix Coding
+### Pilih provider Orvix Coding
 
-Plugin OpenCode mendaftarkan dua provider, karena key yang sama juga bisa memakai API umum:
+Setiap plugin (OpenCode, Pi, Oh My Pi) mendaftarkan dua provider, karena key yang sama juga bisa
+memakai API umum:
 
 - **Orvix Coding** (`orvix-coding/*`, nama berakhiran `(Orvix Coding)`): dibayar dengan Coding Plan Anda.
 - **Orvix** (`orvix/*`, nama berakhiran `(Orvix)`): dibayar dengan Orvix Credits.
 
-Kalau punya Coding Plan, pilih model dari **Orvix Coding**:
+Kalau punya Coding Plan atau AI Plan, pilih model dari **Orvix Coding**. Model yang sama di
+provider **Orvix** dibayar dengan Orvix Credits, dan kalau saldonya kosong akan gagal dengan
+`insufficient Orvix Credits`.
 
 ```bash
 opencode -m orvix-coding/deepseek-v4.1-flash
+pi --model orvix-coding/deepseek-v4.1-flash
+omp --model orvix-coding/deepseek-v4.1-flash
 ```
 
-Jika sebelumnya Anda menyalin blok `provider.orvix` atau `providers.orvix` ke `opencode.json` dari
+Provider Orvix membaca `ORVIX_API_KEY` (scope `ai:invoke`). Orvix Coding membaca
+`ORVIX_CODING_API_KEY`, dan memakai `ORVIX_API_KEY` kalau hanya key itu yang di-set.
+
+Di OpenCode, jika sebelumnya Anda menyalin blok `provider.orvix` atau `providers.orvix` ke `opencode.json` dari
 panduan lama, hapus blok tersebut. Plugin sudah mendaftarkan provider-nya sendiri, dan blok yang
 ditulis manual akan menimpanya.
 
