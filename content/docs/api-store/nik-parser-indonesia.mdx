@@ -67,7 +67,7 @@ A successful response has this shape. Values below are illustrative and are not 
     "operation": "nik.parse",
     "source": {
       "name": "Indonesia administrative code legacy snapshot",
-      "coverage": { "provinces": 34, "regencies": 514, "districts": 7230 },
+      "coverage": { "provinces": 38, "regencies": 514, "districts": 7245 },
       "authoritative": false
     },
     "pagination": null,
@@ -143,6 +143,6 @@ Possible issue codes include `province_not_found`, `regency_not_found`, `distric
 
 The response deliberately omits the submitted NIK, masked NIK, administrative codes, and serial number. Raw NIK values are not written to application logs, activity logs, analytics, or usage records. Usage metering stores operational metadata such as product, operation, status, and latency.
 
-The parser never claims that an identity exists. It is **not** a Dukcapil service, identity verification, or KYC check. The bundled non-authoritative legacy snapshot covers 34 provinces, 514 regencies, and 7,230 districts. It does not include the four newer Papua provinces and must not be treated as complete or current national coverage. No runtime network lookup is made for NIK parsing.
+The parser never claims that an identity exists. It is **not** a Dukcapil service, identity verification, or KYC check. The bundled non-authoritative legacy snapshot covers 38 provinces, 514 regencies, and 7,245 districts. NIKs issued before the 2022 Papua split keep their old regency code (for example `9101` Merauke) and are reported under the current province (Papua Selatan). It must not be treated as complete or current national coverage. No runtime network lookup is made for NIK parsing.
 
 Structurally parseable input returns HTTP 200. Invalid dates or unknown administrative codes appear in `data.issues` and set `structurally_valid` to `false`, while available partial region data remains present. Invalid format returns `nik_invalid_format`. Batch item errors are isolated inside each item and do not fail valid siblings.
