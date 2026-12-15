@@ -67,7 +67,7 @@ Response sukses memiliki bentuk berikut. Nilai di bawah hanya ilustrasi dan buka
     "operation": "nik.parse",
     "source": {
       "name": "Indonesia administrative code legacy snapshot",
-      "coverage": { "provinces": 34, "regencies": 514, "districts": 7230 },
+      "coverage": { "provinces": 38, "regencies": 514, "districts": 7245 },
       "authoritative": false
     },
     "pagination": null,
@@ -143,6 +143,6 @@ Kode issue yang mungkin muncul meliputi `province_not_found`, `regency_not_found
 
 Response sengaja tidak memuat NIK yang dikirim, NIK tersamarkan, kode administrasi, atau nomor urut. NIK mentah tidak ditulis ke application log, activity log, analytics, maupun usage record. Metering hanya menyimpan metadata operasional seperti produk, operasi, status, dan latensi.
 
-Parser tidak pernah menyatakan identitas benar-benar ada. Produk ini **bukan** layanan Dukcapil, verifikasi identitas, atau KYC. Snapshot legacy non-authoritative yang dibundel mencakup 34 provinsi, 514 kabupaten/kota, dan 7.230 kecamatan. Dataset belum mencakup empat provinsi Papua baru dan tidak boleh dianggap sebagai cakupan nasional yang lengkap atau terkini. Parsing NIK tidak melakukan network lookup saat request.
+Parser tidak pernah menyatakan identitas benar-benar ada. Produk ini **bukan** layanan Dukcapil, verifikasi identitas, atau KYC. Snapshot legacy non-authoritative yang dibundel mencakup 38 provinsi, 514 kabupaten/kota, dan 7.245 kecamatan. NIK yang terbit sebelum pemekaran Papua 2022 tetap memakai kode kabupaten lama (mis. `9101` Merauke) dan dilaporkan di provinsi sekarang (Papua Selatan). Dataset tidak boleh dianggap sebagai cakupan nasional yang lengkap atau terkini. Parsing NIK tidak melakukan network lookup saat request.
 
 Input yang dapat diparse secara struktur mengembalikan HTTP 200. Tanggal atau kode wilayah yang tidak valid muncul di `data.issues`, membuat `structurally_valid` bernilai `false`, dan tetap mempertahankan data wilayah parsial yang tersedia. Format salah mengembalikan `nik_invalid_format`. Error per item batch tidak menggagalkan item valid lainnya.
