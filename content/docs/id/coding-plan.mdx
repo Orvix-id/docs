@@ -110,3 +110,5 @@ request. Tanpa itu request tetap ditagih ke plan, tetapi setiap turn membayar pr
 | `429 coding_concurrency_exceeded` | Terlalu banyak request berjalan bersamaan. Coba lagi setelah `retry_after` detik; plugin sudah melakukannya otomatis. |
 | `429 coding_quota_exceeded` | Jendela 5 jam, mingguan, atau bulanan sudah habis. `resets_at` menunjukkan kapan kuota kembali. |
 | Tidak ada model Orvix Coding di picker | Key tidak ada di environment harness (jalankan harness dari terminal tempat Anda meng-export key), atau plugin belum terinstall. |
+
+Orvix tidak menyimpan isi prompt dan jawaban di endpoint ini. Lihat [Privasi](/id/chat-completions#privasi).

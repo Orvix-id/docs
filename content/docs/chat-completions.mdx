@@ -220,3 +220,13 @@ const completion = await client.chat.completions.create({
 const content: string | null = completion.choices[0].message.content;
 console.log(content);
 ```
+
+## Privacy
+
+Orvix does not store the content of AI API prompts and responses. This applies to `/v1/chat/completions`, `/coding/v1`, and `/v1/evaluate`. It does not cover the API Store, image generation, or the Orvix One apps, which have their own rules. Content stored before this change has not been deleted.
+
+Usage records still keep the model, token counts, cost, status, and latency. When a model provider returns an error, the record also keeps the first 300 characters of that message, which can include a fragment of your request.
+
+The Orvix team can turn on recording for one organization when the customer asks for it, for example to debug a problem. While it is on, request and response content is stored.
+
+Your prompt is still sent to the model provider that serves the request, and that provider's data policy applies.

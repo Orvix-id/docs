@@ -201,3 +201,13 @@ const completion = await client.chat.completions.create({
 
 console.log(completion.choices[0].message.content);
 ```
+
+## Privasi
+
+Orvix tidak menyimpan isi prompt dan jawaban AI API. Ini berlaku untuk `/v1/chat/completions`, `/coding/v1`, dan `/v1/evaluate`. API Store, pembuatan gambar, dan aplikasi Orvix One tidak termasuk, karena punya aturan sendiri. Isi request yang tersimpan sebelum perubahan ini belum dihapus.
+
+Catatan pemakaian tetap menyimpan model, jumlah token, biaya, status, dan latensi. Kalau penyedia model mengembalikan error, catatan juga menyimpan 300 karakter pertama pesan itu, yang bisa memuat potongan request Anda.
+
+Tim Orvix dapat menyalakan perekaman untuk satu organisasi atas permintaan pelanggan, misalnya untuk debugging. Selama menyala, isi request dan jawaban disimpan.
+
+Prompt Anda tetap dikirim ke penyedia model yang melayani request, dan kebijakan data penyedia itu berlaku.

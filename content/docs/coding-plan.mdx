@@ -109,3 +109,5 @@ body. Without it requests still bill to the plan, but every turn pays for the fu
 | `429 coding_concurrency_exceeded` | Too many requests in flight at once. Retry after `retry_after` seconds; the plugins do this for you. |
 | `429 coding_quota_exceeded` | A 5-hour, weekly or monthly window is used up. `resets_at` says when it frees. |
 | No Orvix Coding models in the picker | The key is not in the harness's environment (start it from the terminal where you exported it), or the plugin is not installed. |
+
+Orvix does not store prompt and response content on this endpoint. See [Privacy](/chat-completions#privacy).
